@@ -1,0 +1,490 @@
+body{
+  margin:0;
+  background:#05080b;
+  color:#00ff88;
+  overflow:hidden;
+
+  font-family:'Share Tech Mono', monospace;
+}
+
+/* MAIN LAYOUT */
+
+.dashboard{
+  display:flex;
+  height:100vh;
+  width:100vw;
+
+  align-items:center;
+  justify-content:center;
+
+  gap:30px;
+}
+
+
+/* LEFT PANEL */
+
+.leftPanel{
+  width:230px;
+  padding:30px;
+
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.panelTitle{
+  font-family:'Orbitron',sans-serif;
+  font-size:20px;
+  letter-spacing:4px;
+
+  text-shadow:0 0 6px #00ff88;
+}
+
+
+/* AGENTS */
+
+.agents{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.agentCard{
+  padding:12px 14px;
+
+  border:1px solid #00ff88;
+  border-radius:8px;
+
+  background:#071015;
+
+  font-size:14px;
+  letter-spacing:1px;
+
+  transition:0.2s;
+}
+
+.agentCard:hover{
+  background:#0b1b24;
+}
+
+
+/* START BUTTON */
+
+.startButton{
+  margin-top:10px;
+
+  padding:14px;
+
+  background:#00ff88;
+  color:black;
+
+  border:none;
+  border-radius:6px;
+
+  font-weight:bold;
+  font-size:14px;
+
+  cursor:pointer;
+
+  transition:0.2s;
+}
+
+.startButton:hover{
+  background:#00ffaa;
+}
+
+
+
+/* CENTER PANEL */
+
+.centerPanel{
+  flex:1;
+
+  display:flex;
+  flex-direction:column;
+
+  align-items:center;
+  justify-content:center;
+
+  position:relative;
+}
+
+.coreTitle{
+  position:absolute;
+  top:30px;
+
+  font-family:'Orbitron',sans-serif;
+  font-size:20px;
+  letter-spacing:6px;
+
+  text-shadow:0 0 6px #00ff88;
+}
+
+.globeWrapper{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+
+
+/* STATUS BAR */
+
+.modeBar{
+  position:absolute;
+  bottom:70px;
+}
+
+.mode{
+  border:1px solid #00ff88;
+
+  padding:10px 26px;
+
+  border-radius:8px;
+
+  font-size:14px;
+  letter-spacing:2px;
+
+  text-shadow:0 0 6px #00ff88;
+}
+
+
+
+/* RIGHT PANEL */
+
+.rightPanel{
+  width:240px;
+
+  padding:30px;
+
+  display:flex;
+  flex-direction:column;
+
+  gap:16px;
+}
+
+
+
+/* WALLET BOX */
+
+.walletBox{
+  border:1px solid #00ff88;
+
+  border-radius:8px;
+
+  padding:18px;
+
+  background:#071015;
+
+  display:flex;
+  flex-direction:column;
+
+  gap:12px;
+}
+
+
+/* WALLET ROW */
+
+.walletRow{
+  display:flex;
+  justify-content:space-between;
+
+  font-size:13px;
+  letter-spacing:1px;
+
+  text-shadow:0 0 4px #00ff88;
+}
+
+
+
+/* LEFT PANEL DISAPPEAR */
+
+.auditComplete .leftPanel{
+  opacity:0;
+  transform:translateX(-80px);
+  transition:all 1.2s ease;
+  pointer-events:none;
+}
+
+
+/* GLOBE TRANSITION */
+
+.globeContainer{
+  transition:all 1.4s ease;
+}
+
+
+/* MOVE GLOBE TO LEFT + SHRINK */
+
+.auditComplete .globeContainer{
+  transform:translateX(-410px) scale(0.74);
+}
+
+/* FLOW STATE */
+
+.hideLeft{
+  opacity:0;
+  transform:translateX(-200px);
+  transition:all .6s ease;
+  pointer-events:none;
+}
+
+.flowCenter{
+  transition:all .6s ease;
+}
+
+.globeFlow{
+  transform:translateX(-492px) scale(0.6);
+  transition:all .8s ease;
+}
+
+/* ANALYSIS PANEL */
+
+.analysisPanel{
+
+  position:absolute;
+
+  top:50%;
+  left:50%;
+
+  transform:translate(-50%,-50%) scale(0.3);
+
+  opacity:0;
+
+  pointer-events:none;
+
+}
+
+
+.analysisShow{
+  transform:translate(-50%,-50%) scale(1);
+  opacity:1;
+  pointer-events:auto;
+  transition:all .7s ease;
+}
+
+
+/* PANEL BOX */
+
+.analysisBox{
+
+  width:420px;
+  height:420px;
+
+  border:1px solid #00ff88;
+
+  border-radius:10px;
+
+  background:#071015;
+
+  display:flex;
+  flex-direction:column;
+
+  justify-content:center;
+  align-items:center;
+
+  text-align:center;
+
+  box-shadow:
+  0 0 25px rgba(0,255,136,0.4);
+
+}
+
+
+.analysisBox h2{
+
+  font-family:'Orbitron',sans-serif;
+
+  letter-spacing:4px;
+
+  margin-bottom:20px;
+
+  text-shadow:0 0 10px #00ff88;
+
+}
+
+
+.analysisBox p{
+
+  font-size:13px;
+
+  letter-spacing:2px;
+
+  opacity:.8;
+
+}
+
+/* PROJECT SETUP SCREEN */
+
+.setupPanel{
+
+position:absolute;
+
+top:50%;
+left:50%;
+
+transform:translate(-50%,-50%) scale(.6);
+
+animation:setupAppear .6s ease forwards;
+
+}
+
+@keyframes setupAppear{
+
+from{
+opacity:0;
+transform:translate(-50%,-60%) scale(.4);
+}
+
+to{
+opacity:1;
+transform:translate(-50%,-50%) scale(1);
+}
+
+}
+
+
+
+.setupBox{
+
+width:420px;
+
+padding:40px;
+
+border:1px solid #00ff88;
+
+border-radius:12px;
+
+background:#071015;
+
+display:flex;
+flex-direction:column;
+gap:16px;
+
+align-items:center;
+
+box-shadow:
+0 0 30px rgba(0,255,136,0.3);
+
+}
+
+
+
+.setupBox h2{
+
+font-family:'Orbitron',sans-serif;
+
+letter-spacing:4px;
+
+text-shadow:0 0 10px #00ff88;
+
+}
+
+
+
+.setupInput{
+
+width:100%;
+
+height:42px;
+
+background:#031a18;
+
+border:1px solid #00ff88;
+
+color:#00ff88;
+
+padding-left:12px;
+
+letter-spacing:2px;
+
+outline:none;
+
+}
+
+
+
+.setupButton{
+
+width:180px;
+
+height:44px;
+
+background:#031a18;
+
+border:1px solid #00ff88;
+
+color:#00ff88;
+
+letter-spacing:3px;
+
+cursor:pointer;
+
+margin-top:10px;
+
+transition:.2s;
+
+}
+
+.setupButton:hover{
+
+box-shadow:
+0 0 18px rgba(0,255,136,0.6);
+
+}
+
+/* START AGAIN BUTTON */
+
+.restartBtn{
+
+position:absolute;
+
+top:20px;
+left:25px;
+
+font-size:12px;
+
+letter-spacing:2px;
+
+cursor:pointer;
+
+color:#00ff88;
+
+opacity:.8;
+
+}
+
+.restartBtn:hover{
+
+opacity:1;
+
+text-shadow:0 0 10px #00ff88;
+
+}
+
+
+
+/* PROJECT INFO */
+
+.projectInfo{
+
+display:flex;
+flex-direction:column;
+
+gap:10px;
+
+margin-top:20px;
+
+}
+
+
+
+/* SETUP PANEL */
+
+.setupSlide{
+
+transform:translate(-600px,-50%) scale(.7);
+
+transition:all .7s ease;
+
+}
